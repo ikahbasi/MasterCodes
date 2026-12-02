@@ -6,8 +6,8 @@ Created on Thu Jan 10 21:49:02 2019
 @author: imon kahbasi
 """
 #### plot show or save
-show = False
-save =  True
+show = True
+save =  False
 
 '''
 http://www.iiees.ac.ir/fa/eventspec/?eqid=103758
@@ -60,13 +60,13 @@ inventory = client.get_stations(network = "IU", station = "*",
                                 longitude = lon_event,
                                 maxradius = 50)
 if show:
-    inventory.plot(color = '65748' , projection = 'ortho')
+    inventory.plot(color = 'r' , projection = 'ortho')
 if save:
 #    fig2 = plt.figure(figsize = (20,15))
 #    fig2, ax = plt.subplots(figsize=(7,7))
     from pylab import rcParams
     rcParams['figure.figsize'] = 15, 10
-    fig = inventory.plot(color = '65748' , projection = 'local',show=False)
+    fig = inventory.plot(color = 'r' , projection = 'local',show=False)
 #    fig.set_size_inches(15,10)
     path = './output/plot_inv/'
     if not os.path.isdir(path): os.makedirs(path)
@@ -77,7 +77,7 @@ L = len(inventory[0])
 if save:
     ftext.write('progress for ' + str(L) + ' station' + '\n')
     
-print 'progress start for ',L,'station'
+print('progress start for ',L,'station')
 for jj in range(0,L):
     ############# station parameter #############
     station = inventory[0][jj]
@@ -85,13 +85,13 @@ for jj in range(0,L):
     long_station = station.longitude
     station_name = station.code
     
-    print str(jj+1)+'_station "'+station_name+'"'
+    print(str(jj+1)+'_station "'+station_name+'"')
     
     ############# epicenter distance in degree #############
     distance = locations2degrees(lat_event , lon_event , 
                                  lat_station , long_station)
     
-    print 'epicenteral distance in degree is:', distance
+    print('epicenteral distance in degree is:', distance)
     
     if save:
         ftext.write('\n'+str(jj+1)+'_station: "'+station_name+'"')
@@ -120,8 +120,8 @@ for jj in range(0,L):
             st.plot()
         List_station.append(station_name)
     except:
-        print 'NOTE: waveform not exist'
-        print '-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-','\n'
+        print('NOTE: waveform not exist')
+        print('-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-','\n')
         if save:
             ftext.write('\n'+'NOTE: waveform not exist')
             ftext.write('\n'+'-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-'+'\n')
@@ -172,16 +172,15 @@ for jj in range(0,L):
     ############# mgnitude #############
     ampl = max(abs(tr.data))
     mw = calculate_mwp_mag(ampl,distance)
-    print 'magnitude in "'+station_name+'" station is:',mw
-    print '-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-','\n'
+    print('magnitude in "'+station_name+'" station is:',mw)
+    print('-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-','\n')
     if save:
         ftext.write('\n'+'magnitude in "'+station_name+'" is:'+str(round(mw,3)))
         ftext.write('\n'+'-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-'+'\n')
     list_magnitude.append(mw)
     
 ############# print final magnitude #############
-print '*** *** *** FINAL MAGNITUDE:',sum(list_magnitude)/len(list_magnitude),'*** *** ***'
+print('*** *** *** FINAL MAGNITUDE:',sum(list_magnitude)/len(list_magnitude),'*** *** ***')
 if save:
     ftext.write('\n'+'*** *** FINAL MAGNITUDE:'+str(round(sum(list_magnitude)/len(list_magnitude),3))+' *** ***' )
-
-ftext.close()
+    ftext.close()
